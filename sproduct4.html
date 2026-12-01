@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Yug's Ecommerce</title>
+        <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <section id="header"> 
+            <a href="#"><img src="img/logo.png" class="logo" alt=""></a>
+<div>
+            <ul id="navbar">
+                 <li><a  href="home.html">Home</a></li>
+                  <li><a class="active" href="shop.html">Shop</a></li>
+                   <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                     <li><a href="contact.html">Contact</a></li>
+                     <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                     <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+</div>
+<div id="mobile">
+    <a href="cart.html">
+      <i class="far fa-shopping-bag"></i></a> <i id="bar" class="fas fa-outdent"></i>
+</div>
+         </section>
+
+         <section id="prodetails" class="section-p1">
+             <div class="single-pro-image">
+                 <img src="img/products/P51.jpg" width="100%" id="MainImg" alt="">
+                  <div class="small-img-group"> <div class="small-img-col">
+                     <img src="img/products/P52.jpg" width="100%" class="small-img" alt="">
+                     </div>
+                      <div class="small-img-col"> 
+                        <img src="img/products/P53.jpg" width="100%" class="small-img" alt=""> 
+                    </div> <div class="small-img-col"> 
+                        <img src="img/products/P54.jpg" width="100%" class="small-img" alt="">
+                     </div> <div class="small-img-col"> 
+                        <img src="img/products/P55.jpg" width="100%" class="small-img" alt=""> 
+                    </div> 
+                </div>
+             </div>
+
+             
+
+             <div class="single-pro-details">
+                 <h6>Home / T-Shirt</h6> 
+                 <h4>Jujustu Kaisen: Sukune X Yuji</h4>
+                 <h2> ₹899.00</h2>
+                  <div class="radio-container">
+                  <input type="radio" id="size-xl" name="size" value="S">
+                  <label for="size-xl">S</label>
+                
+                  <input type="radio" id="size-xxl" name="size" value="M">
+                  <label for="size-xxl">M</label>
+                
+                  <input type="radio" id="size-small" name="size" value="L">
+                  <label for="size-small">L</label>
+                
+                  <input type="radio" id="size-large" name="size" value="XL">
+                  <label for="size-large">XL</label>
+                
+                  <input type="radio" id="size-medium" name="size" value="XXL">
+                  <label for="size-medium">XXL</label>
+                </div>
+               </br>
+               <div class="quantity-controls">
+                  <!-- Minus Button -->
+                  <label for="decrease" class="quantity-btn" id="decrease">-</label>
+                  
+                  <!-- Quantity Input -->
+                  <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" readonly />
+              
+                  <!-- Plus Button -->
+                  <label for="increase" class="quantity-btn" id="increase">+</label>
+              </div>                      <a href="cart.html"> <button onclick="addItem('Jujustu Kaisen: Sukune X Yuji', 899)" class="normal" id="addToCartButton">Add To Cart</button></a>
+                     
+
+                       <h4>Product Details</h4>
+                       <ul>
+                        <li>Material: Premium French terry cotton.</li>
+                      </br>
+                            <li> Weight: 240 GSM (grams per square meter).</li>
+                         </br>
+                            <li> Fabric Wash: Bio & Silica Washed</li>
+                         </br>
+                            <li> Texture: Soft with a looped back, providing a comfortable feel.</li>
+                         </br>
+                            <li> Neck Style: Premium Ribbed Neck</li>
+                         </br>
+                            <li>  Breathability: Excellent for all-day wear. </li>
+                         </br>
+                            <li>  Durability: High resistance to wear and tear while maintaining softness.
+                            </li>
+                        </ul>
+             </div>
+         </section>
+
+         <section id="product1" class="section-p1">
+            <h2>Featured Products</h2>
+             <p>Summer Collection New Morden Design</p>
+              <div class="pro-container">
+               <div class="pro" onclick="window.location.href='sproduct4.html';">
+                  <img src="img/products/P51.jpg" alt="">
+                   <div class="des"> <span>The DAVY</span>
+                      <h5>Jujustu Kaisen: Sukune X Yuji</h5>
+                       <div class="star"> <i class="fas fa-star"></i>
+                          <i class="fas fa-star"></i>
+                           <i class="fas fa-star"></i>
+                           <i class="fas fa-star"></i> 
+                           <i class="fas fa-star"></i>
+                           <i class="fas fa-star"></i>
+                          </div>
+                          <h4>₹899</h4>
+                         </div>
+                         <a href="sproduct4.html"><i class="fal fa-shopping-cart cart"></i></a>
+                     </div>
+   
+                     <div class="pro" onclick="window.location.href='sproduct10.html';">
+                        <img src="img/products/P111.jpg" alt="">
+                         <div class="des"> <span>The DAVY</span>
+                            <h5>Bleach: Ichigo Saigo no Getsuga Tensho</h5>
+                             <div class="star"> <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                 <i class="fas fa-star"></i>
+                                 <i class="fas fa-star"></i> 
+                                 <i class="fas fa-star"></i>
+                                 <i class="fas fa-star"></i>
+                                </div>
+                                <h4>₹799</h4>
+                               </div>
+                               <a href="sproduct10.html"><i class="fal fa-shopping-cart cart"></i></a>
+                           </div>
+   
+                           <div class="pro" onclick="window.location.href='sproduct8.html';">
+                              <img src="img/products/P91.jpg" alt="">
+                               <div class="des"> <span>The DAVY</span>
+                                  <h5>Naruto: Itachi’s Kunai Genjustu</h5>
+                                   <div class="star"> <i class="fas fa-star"></i>
+                                      <i class="fas fa-star"></i>
+                                       <i class="fas fa-star"></i>
+                                       <i class="fas fa-star"></i> 
+                                       <i class="fas fa-star"></i>
+                                       <i class="fas fa-star"></i>
+                                      </div>
+                                      <h4>₹899</h4>
+                                     </div>
+                                     <a href="sproduct8.html"><i class="fal fa-shopping-cart cart"></i></a>
+                                 </div>
+   
+                                 <div class="pro" onclick="window.location.href='sproduct6.html';">
+                                    <img src="img/products/P71.jpg" alt="">
+                                     <div class="des"> <span>The DAVY</span>
+                                        <h5>One Piece: Asura Zoro Black</h5>
+                                         <div class="star"> <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                             <i class="fas fa-star"></i>
+                                             <i class="fas fa-star"></i> 
+                                             <i class="fas fa-star"></i>
+                                             <i class="fas fa-star"></i>
+                                            </div>
+                                            <h4>₹750</h4>
+                                           </div>
+                                           <a href="sproduct6.html"><i class="fal fa-shopping-cart cart"></i></a>
+                                       </div>
+   
+          </section>
+
+          <section id="newsletter" class="section-p1 section-m1">
+            <div class="newstext">
+               <h4>Sign Up For Newsletters</h4>
+                <p>Get E-mail updates about our latest shop and <span>special offers.</span>
+                </p>
+               </div>
+               <div class="form">
+                  <input type="text" placeholder="Your email address">
+                  <button class="normal">Sign Up</button>
+                  </div>
+             </section>
+
+             <footer class="section-p1">
+                <div class="col">
+                  <img class="logo" src="img/logo2.png" alt="">
+                    <h4>Contact</h4> <p><strong>Address: </strong>
+                      562 Wellington Road, Street 32, San Francisco
+                       </p> <p><strong>Phone:</strong>
+                         (+91) 93164 12328</p>
+                          <p><strong>Hours:</strong>
+                            10:00 18:00, Mon Sat</p>
+                            <div class="follow">
+                               <h4>Follow us</h4>
+                                <div class="icon">
+                                 <i class="fab fa-facebook-f"></i>
+                                  <i class="fab fa-twitter"></i>
+                                   <i class="fab fa-instagram"></i>
+                                    <i class="fab fa-pinterest-p"></i>
+                                     <i class="fab fa-youtube"></i>
+                                </div>
+                            </div>
+                </div>
+                <div class="col">
+                   <h4>About</h4>
+                    <a href="#">About us</a>
+                     <a href="#">Delivery Information</a>
+                      <a href="#">Privacy Policy</a>
+                       <a href="#">Terms & Conditions</a>
+                        <a href="#">Contact Us</a>
+                      </div>
+
+                      <div class="col">
+                         <h4>My Account</h4>
+                         <a href="#">Sign In</a>
+                         <a href="#">View Cart</a>
+                          <a href="#">My Wishlist</a>
+                          <a href="#">Track My Order</a>
+                          <a href="#">Help</a>
+                         </div>
+
+                         <div class="col install">
+                            <h4>Install App</h4>
+                             <p>From App Store or Google Play</p>
+                              <div class="row">
+                                  <img src="img/pay/app.jpg" alt="">
+                                   <img src="img/pay/play.jpg" alt="">
+                                  </div> <p>Secured Payment Gateways </p>
+                                   <img src="img/pay/pay.png" alt="">
+                              </div>
+                              <div class="copyright">
+                                 <p style="color: #333;">© 2025, <a href="https://www.instagram.com/gcet_official/?hl=en" style="color: #333; text-decoration: none;">Ecommerce Project</a></p>
+                             </div>
+                         
+             </footer>
+
+             
+
+             
+
+        <script>
+         function addItem(name, price) {
+             let cart = JSON.parse(localStorage.getItem('cart')) || [];
+     
+             // Get selected size safely
+             let sizeInput = document.querySelector('input[name="size"]:checked');
+             let selectedSize = sizeInput ? sizeInput.value : "Not selected";
+     
+             // Get selected quantity value
+             let quantityInput = document.getElementById('quantityInput');
+             let selectedQuantity = parseInt(quantityInput.value);
+     
+             const item = { 
+                 name, 
+                 price, 
+                 quantity: selectedQuantity, 
+                 size: selectedSize 
+             };
+     
+             cart.push(item);
+             localStorage.setItem('cart', JSON.stringify(cart));
+             
+             window.location.href = "cart.html";
+         }
+     
+         // Increase quantity function
+         document.getElementById('increase').onclick = function() {
+             let quantityInput = document.getElementById('quantityInput');
+             quantityInput.value = parseInt(quantityInput.value) + 1;
+         };
+     
+         // Decrease quantity function
+         document.getElementById('decrease').onclick = function() {
+             let quantityInput = document.getElementById('quantityInput');
+             if (parseInt(quantityInput.value) > 1) {
+                 quantityInput.value = parseInt(quantityInput.value) - 1;
+             }
+         };
+     </script>
+     
+<style>
+/* Container styling for horizontal layout */
+.radio-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+/* Hide the default radio buttons */
+.radio-container input[type="radio"] {
+  display: none;
+}
+
+/* Custom square button */
+.radio-container label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 36.8px;
+  line-height: 1.3;
+  border-radius: 4px; /* Reduced roundness */
+  background: #ffffff;
+  font-size: bold;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #b7b7b7;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.15); /* All-around shadow */
+  transition: 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+/* Style when the radio button is selected */
+.radio-container input[type="radio"]:checked + label {
+  background: #000;
+  color: #fff;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2); /* Slightly darker shadow when selected */
+}
+
+/* Hover effect with 1px black border */
+.radio-container label:hover {
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.15), 0 0 0 1px #000; /* All-around shadow with black border on hover */
+}
+
+
+     </style>
+</body>
+
+</html>

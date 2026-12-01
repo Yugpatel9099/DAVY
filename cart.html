@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yug's Ecommerce</title>
+
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      padding: 40px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-radius: 10px;
+      background-image: url('img/bg.jpg');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+      gap: 40px;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .cart-item button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #201d1d;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .cart-summary {
+      text-align: right;
+      font-size: 1.2rem;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      margin-top: 40px;
+    }
+
+   .button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+#payBtn {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+}
+
+
+    .button-50 {
+      background-color: #af0000;
+      border: 1px solid #000;
+      border-radius: 6px;
+      color: white;
+      padding: 12px 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .button-50:hover {
+      background-color: #d11212;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="page-header">
+    <h2>#Shopping Cart</h2>
+    <p>Save more with coupons & up to 70% off!</p>
+  </section>
+
+  <br>
+
+  <!-- ✅ Cart Items Show Here -->
+  <div id="cart"></div>
+
+  <!-- ✅ Subtotal -->
+  <div class="cart-summary">
+    <h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+  </div>
+
+  <!-- ✅ Proceed Button -->
+  <div class="button-container">
+    <button class="button-50" id="payBtn">
+      Proceed To Pay
+    </button>
+  </div>
+
+  <!-- ✅ EmailJS Library MUST BE HERE -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <script>
+    // ✅ Step 1: Initialize EmailJS
+    emailjs.init("fgp-meoBmD12MaonV");
+
+    // ---------------- CART FUNCTIONS ----------------
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function increaseQuantity(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].quantity++;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function decreaseQuantity(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart[index].quantity > 1) {
+        cart[index].quantity--;
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+      renderCart();
+    }
+
+    // ✅ Step 2: Render Cart Items
+    function renderCart() {
+      const cartContainer = document.getElementById("cart");
+      cartContainer.innerHTML = "";
+
+      let subtotal = 0;
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      cart.forEach((item, index) => {
+        const itemElement = document.createElement("div");
+        itemElement.classList.add("cart-item");
+
+        itemElement.innerHTML = `
+          <div>
+            <b>${item.name}</b><br>
+            Size: ${item.size}<br>
+            ₹${item.price} x ${item.quantity}
+          </div>
+
+          <div>
+            <button onclick="decreaseQuantity(${index})">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="increaseQuantity(${index})">+</button>
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+
+        cartContainer.appendChild(itemElement);
+        subtotal += item.price * item.quantity;
+      });
+
+      document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+    }
+
+    renderCart();
+
+    // ---------------- EMAIL SEND ----------------
+
+    document.getElementById("payBtn").addEventListener("click", function () {
+
+      // ✅ Step 3: Ask Customer Email
+      let customerEmail = prompt("Enter your Email:");
+
+      if (!customerEmail) {
+        alert("❌ Email required!");
+        return;
+      }
+
+      // ✅ Step 4: Get Cart Data
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      let orderDetails = "";
+      let totalAmount = 0;
+
+      cart.forEach((item) => {
+        orderDetails += `${item.name} (Size: ${item.size}) x${item.quantity} = ₹${item.price * item.quantity}\n`;
+        totalAmount += item.price * item.quantity;
+      });
+
+      // ✅ Step 5: Send Email
+      emailjs.send("service_7riv9wj", "template_rz4wacg", {
+        name: "Customer",
+        email: customerEmail,
+        order: orderDetails,
+        total: totalAmount
+      })
+      .then(() => {
+        alert("✅ Order Summary Sent Successfully!");
+      })
+      .catch((error) => {
+        alert("❌ Email Failed!");
+        console.log(error);
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
+
